@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse RiTA 2026 papers, research topics, technical sessions and invited talks in Daejeon.">
+  <title>RiTA 2026 · Paper &amp; Programme Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a href="#overview" class="brand"><span class="brand-mark">R</span> RiTA 2026 <span class="brand-label">Paper Explorer</span></a>
+    <a class="hub" href="https://gisbi-kim.github.io/conference-explorers/">Conference Explorers</a>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Explorer sections">
+        <div class="nav-label">Explore</div>
+        <a href="#overview">Overview</a>
+        <a href="#trends">Research trends</a>
+        <a href="#programme">Programme</a>
+        <a href="#papers">Paper finder</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>National Science Museum</strong>
+        <span>Daejeon, Republic of Korea</span>
+        <span>December 2–4, 2026 · KST</span>
+      </div>
+    </aside>
+    <main id="main">
+      <section id="overview" class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">December 2–4, 2026 <span>·</span> Daejeon, Korea</p>
+        <h1 id="page-title">RiTA <span>2026</span></h1>
+        <p class="subtitle">14th International Conference on Robot Intelligence Technology and Applications</p>
+        <div class="actions"><a class="primary" href="#papers">Find papers</a><a class="secondary" href="#programme">Browse programme</a></div>
+        <div id="stats" class="stats" aria-label="Programme totals"></div>
+      </section>
+      <p id="load-status" class="status" role="status">Loading the programme…</p>
+      <section id="trends" class="section" aria-labelledby="trends-heading" hidden>
+        <div class="section-heading"><h2 id="trends-heading">Research trends</h2><p>Select a keyword or institution to see its papers.</p></div>
+        <div class="charts">
+          <article class="panel"><h3>Official keywords</h3><p>Papers may have several keywords.</p><div id="keyword-chart" class="bars"></div></article>
+          <article class="panel"><h3>Top institutions</h3><p>Counts use unique papers per institution.</p><div id="institution-chart" class="bars"></div></article>
+        </div>
+      </section>
+      <section id="programme" class="section" aria-labelledby="programme-heading" hidden>
+        <div class="section-heading"><h2 id="programme-heading">Technical programme</h2><p>Paper sessions, plenaries and invited talks · Korea Standard Time</p></div>
+        <div id="schedule" class="schedule"></div>
+      </section>
+      <section id="papers" class="section" aria-labelledby="papers-heading" hidden>
+        <div class="section-heading">
+          <h2 id="papers-heading">Paper finder</h2>
+          <p>Search titles, authors, affiliations, keywords and session codes.</p>
+          <p>Full papers are included in the <a href="https://icrita.org/registration-fee/">paid conference registration</a>.</p>
+        </div>
+        <form class="filters panel" role="search" id="filters">
+          <label class="search-label">Search papers<input id="query" type="search" placeholder="Try SLAM, GIST or TO2H" autocomplete="off"></label>
+          <div class="filter-grid">
+            <label><span id="day-label">Day</span><select id="day" aria-labelledby="day-label"><option value="">All days</option></select></label>
+            <label><span id="format-label">Format</span><select id="format" aria-labelledby="format-label"><option value="">All formats</option><option>Oral</option><option>Poster</option></select></label>
+            <label><span id="keyword-label">Keyword</span><select id="keyword" aria-labelledby="keyword-label"><option value="">All keywords</option></select></label>
+            <label><span id="session-label">Session</span><select id="session" aria-labelledby="session-label"><option value="">All sessions</option></select></label>
+          </div>
+          <div class="filter-actions">
+            <label class="checkbox"><input id="saved-only" type="checkbox"> Saved papers only</label>
+            <button type="reset" class="quiet">Reset filters</button>
+          </div>
+          <div id="institution-filter" class="active-filter" hidden></div>
+        </form>
+        <p id="result-count" class="result-count" role="status"></p>
+        <div id="result-list" class="result-list"></div>
+      </section>
+      <section id="sources" class="section source-section" aria-labelledby="sources-heading">
+        <div class="section-heading"><h2 id="sources-heading">Sources &amp; coverage</h2><p id="source-note">The official programme is tentative.</p></div>
+        <p>Paper and author metadata comes from PaperCept. Plenary and invited talk details come from the organizer’s public programme. Institution counts merge selected spelling variants of the same institution. Saved papers stay in this browser.</p>
+        <ul class="source-links">
+          <li><a href="https://ras.papercept.net/conferences/conferences/RITA26/program/RITA26_ProgramAtAGlanceWeb.html">PaperCept programme</a></li>
+          <li><a href="https://ras.papercept.net/conferences/conferences/RITA26/program/RITA26_AuthorIndexWeb.html">Author index</a></li>
+          <li><a href="https://ras.papercept.net/conferences/conferences/RITA26/program/RITA26_KeywordIndexWeb.html">Keyword index</a></li>
+          <li><a href="https://icrita.org/program-at-a-glance/">Organizer’s programme</a></li>
+          <li><a id="csv-download" href="papers.csv" download="RiTA2026_papers.csv">Download paper CSV</a></li>
+        </ul>
+      </section>
+      <footer>RiTA 2026 · Independent programme explorer</footer>
+    </main>
+  </div>
+</body>
+</html>
