@@ -171,3 +171,5 @@ footer { border-top: 1px solid var(--line); margin-top: 2.6rem; padding: .9rem 0
   .paper-actions { display: flex; align-items: center; }
   .topbar { padding: 0 .8rem; }
 }
+.tldr-box { margin: .4rem 0 .5rem; padding: .48rem .75rem; border-left: 3px solid var(--teal); background: var(--teal-light); border-radius: 0 7px 7px 0; font-size: .88rem; line-height: 1.55; color: var(--ink); }
+.tldr-box b { color: var(--teal); font-size: .75rem; letter-spacing: .04em; margin-right: .25rem; }

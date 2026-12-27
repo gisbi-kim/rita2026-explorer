@@ -57,7 +57,17 @@ function drawBars(target, counts, onChoose) {
   }
 }
 
-function start(data) {
+function start(data, tldrs = {}) {
+  const getTldr = (id) => {
+    const v = tldrs[String(id)];
+    if (!v) return '';
+    return Array.isArray(v) ? (v[0] || v[1] || '') : String(v);
+  };
+  const getTldrSearch = (id) => {
+    const v = tldrs[String(id)];
+    if (!v) return '';
+    return Array.isArray(v) ? v.join(' ') : String(v);
+  };
   const form = $('#filters');
   const finder = $('#papers');
   const query = $('#query');
@@ -75,7 +85,7 @@ function start(data) {
       date: session.date,
       format: session.type,
       room: session.room,
-      searchable: normalize([paper.id, paper.title, session.title, ...authors, ...paper.keywords].join(' ')),
+      searchable: normalize([paper.id, paper.title, getTldrSearch(paper.id), session.title, ...authors, ...paper.keywords].join(' ')),
     };
   });
   const keywords = countPapers(papers, (paper) => paper.keywords);
@@ -140,6 +150,12 @@ function start(data) {
       element('span', [paper.id, formatDay(paper.date), paper.start + '–' + paper.end].join(' · ')),
     );
     main.append(meta, element('h3', paper.title), element('p', paper.authors.map((author) => author.name).join('; '), 'authors'));
+    const tldr = getTldr(paper.id);
+    if (tldr) {
+      const box = element('div', '', 'tldr-box');
+      box.append(element('b', 'TL;DR'), document.createTextNode(' ' + tldr));
+      main.append(box);
+    }
     const details = element('details', '', 'affiliations');
     details.append(element('summary', 'Affiliations and keywords'));
     const names = element('ul');
@@ -272,7 +288,8 @@ async function load() {
       if (!response.ok) throw new Error('Programme data could not be loaded.');
       data = await response.json();
     }
-    start(data);
+    const tldrs = await fetch('tldrs.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    start(data, tldrs);
   } catch (error) {
     console.error(error);
     $('#load-status').textContent = 'The programme could not load. Refresh the page or use the official source below.';
