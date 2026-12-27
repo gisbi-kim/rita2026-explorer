@@ -150,11 +150,18 @@ function start(data, tldrs = {}) {
       element('span', [paper.id, formatDay(paper.date), paper.start + '–' + paper.end].join(' · ')),
     );
     main.append(meta, element('h3', paper.title), element('p', paper.authors.map((author) => author.name).join('; '), 'authors'));
-    const tldr = getTldr(paper.id);
-    if (tldr) {
-      const box = element('div', '', 'tldr-box');
-      box.append(element('b', 'TL;DR'), document.createTextNode(' ' + tldr));
-      main.append(box);
+    const tv = tldrs[String(paper.id)];
+    if (tv) {
+      const ko = Array.isArray(tv) ? (tv[0] || '') : String(tv);
+      const en = Array.isArray(tv) ? (tv[1] || '') : '';
+      if (ko || en) {
+        const box = element('div', '', 'tldr-box');
+        const koEl = element('span', '', 'tldr-ko');
+        koEl.append(element('span', 'TL;DR', 'tldr-badge'), document.createTextNode(ko || en));
+        box.append(koEl);
+        if (ko && en) box.append(element('span', en, 'tldr-en'));
+        main.append(box);
+      }
     }
     const details = element('details', '', 'affiliations');
     details.append(element('summary', 'Affiliations and keywords'));

@@ -171,5 +171,7 @@ footer { border-top: 1px solid var(--line); margin-top: 2.6rem; padding: .9rem 0
   .paper-actions { display: flex; align-items: center; }
   .topbar { padding: 0 .8rem; }
 }
-.tldr-box { margin: .4rem 0 .5rem; padding: .48rem .75rem; border-left: 3px solid var(--teal); background: var(--teal-light); border-radius: 0 7px 7px 0; font-size: .88rem; line-height: 1.55; color: var(--ink); }
-.tldr-box b { color: var(--teal); font-size: .75rem; letter-spacing: .04em; margin-right: .25rem; }
+.tldr-box { margin: .4rem 0 .5rem; padding: .48rem .75rem; border-left: 3px solid var(--teal); background: var(--teal-light); border-radius: 0 8px 8px 0; font-size: .88rem; line-height: 1.55; color: var(--ink); }
+.tldr-box .tldr-ko { display: block; word-break: keep-all; }
+.tldr-box .tldr-en { display: block; margin-top: 3px; font-size: .8rem; color: var(--muted); opacity: .9; }
+.tldr-badge { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 99px; background: rgba(0,105,92,0.14); color: var(--teal); font-size: .68rem; font-weight: 700; letter-spacing: .03em; vertical-align: 1px; }
